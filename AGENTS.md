@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Analytics architecture
+- Keep pricing calculations and sample-data validation in a browser-safe analytics module so charts, simulator, and tests use the same rules.
+- Load the static pricing JSON in the browser with a bundled sample fallback; no customer data or server services are involved.
+- Use the root route for the shared navigation and separate leaf routes for the dashboard and methodology notes.

@@ -4,11 +4,14 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { Plane, LayoutDashboard, BookOpen, CircleHelp, Activity } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,14 +84,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Airline Pricing & Yield Optimization Suite" },
+      { name: "description", content: "Commercial intelligence for airline fare forecasting and revenue optimization." },
+      { property: "og:title", content: "Airline Pricing & Yield Optimization Suite" },
+      { property: "og:description", content: "Commercial intelligence for airline fare forecasting and revenue optimization." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
@@ -96,6 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: appCss,
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;650;700;750;800&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -120,9 +122,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: state => state.location.pathname });
 
   return (
     <QueryClientProvider client={queryClient}>
+      <header className="app-header">
+        <div className="header-inner">
+          <div className="header-top">
+            <Link to="/" className="brand-icon" aria-label="Airline dashboard"><Plane size={25} strokeWidth={1.6} /></Link>
+            <div><div className="brand-title">Airline Pricing &amp; Yield Optimization Suite</div><p className="brand-subtitle">Dynamic Fare Forecasting, Price Elasticity &amp; Revenue Simulation</p></div>
+            <div className="header-aside"><span className="eyebrow">Commercial intelligence</span><Button asChild variant="ghost" size="icon" title="Methodology and model notes"><Link to="/methodology" aria-label="Methodology help"><CircleHelp size={18} /></Link></Button><div className="brand-icon" title="Analytics workspace"><Activity size={19} /></div></div>
+          </div>
+          <nav className="nav-tabs" aria-label="Main navigation">
+            <Button asChild variant="ghost" className="nav-tab" data-active={pathname === '/'}><Link to="/" activeOptions={{ exact: true }}><LayoutDashboard size={14} />Dashboard</Link></Button>
+            <Button asChild variant="ghost" className="nav-tab" data-active={pathname === '/methodology'}><Link to="/methodology"><BookOpen size={14} />Methodology &amp; Model Notes</Link></Button>
+          </nav>
+        </div>
+      </header>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
